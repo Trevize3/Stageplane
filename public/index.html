@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="it"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard Progetti</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1337ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101322",
+                        "card-dark": "#1c1d27",
+                        "card-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "2xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111418] dark:text-white min-h-screen relative overflow-x-hidden pb-24">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-30 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-colors duration-200">
+<div class="flex items-center px-4 py-3 justify-between">
+<div class="flex items-center gap-3">
+<div class="relative group cursor-pointer">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border-2 border-transparent group-hover:border-primary transition-all" data-alt="User profile picture showing a musician smiling" style='background-image: url("images/profile.jpg");'>
+</div>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-background-light dark:border-background-dark rounded-full"></div>
+</div>
+<h1 class="text-xl font-bold leading-tight tracking-tight hidden sm:block">Ciao, Marco</h1>
+</div>
+<h2 class="text-base font-bold leading-tight tracking-tight absolute left-1/2 -translate-x-1/2 opacity-0 sm:opacity-100 transition-opacity">Dashboard</h2>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-300">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="w-full max-w-md mx-auto sm:max-w-xl md:max-w-2xl lg:max-w-4xl pt-4">
+<!-- Welcome Title (Visible on Mobile) -->
+<div class="px-4 pb-4 sm:hidden">
+<h1 class="text-2xl font-bold text-gray-900 dark:text-white">Dashboard Progetti</h1>
+<p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Gestisci i tuoi stage plan e channel list.</p>
+</div>
+<!-- Search Bar -->
+<div class="px-4 mb-4">
+<label class="relative flex flex-col w-full group">
+<div class="flex w-full items-center rounded-2xl h-12 bg-white dark:bg-card-dark shadow-sm ring-1 ring-gray-200 dark:ring-gray-800 focus-within:ring-2 focus-within:ring-primary transition-shadow overflow-hidden">
+<div class="flex items-center justify-center pl-4 pr-2 text-gray-400 dark:text-gray-500">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full bg-transparent border-none focus:ring-0 text-base font-normal text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 h-full py-0" placeholder="Cerca progetti, band, venue..." type="text" value=""/>
+<button class="p-2 mr-1 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500">tune</span>
+</button>
+</div>
+</label>
+</div>
+<!-- Filter Chips -->
+<div class="w-full overflow-x-auto pb-2 scrollbar-hide">
+<div class="flex gap-2 px-4 min-w-max">
+<button class="flex h-9 items-center justify-center gap-x-2 rounded-full bg-primary text-white pl-4 pr-4 transition-transform active:scale-95 shadow-lg shadow-primary/20">
+<span class="text-sm font-medium">Recenti</span>
+</button>
+<button class="flex h-9 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-card-dark ring-1 ring-gray-200 dark:ring-gray-700 text-gray-700 dark:text-gray-300 pl-4 pr-4 transition-all active:scale-95 hover:bg-gray-50 dark:hover:bg-gray-800">
+<span class="text-sm font-medium">Nome Band</span>
+</button>
+<button class="flex h-9 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-card-dark ring-1 ring-gray-200 dark:ring-gray-700 text-gray-700 dark:text-gray-300 pl-4 pr-4 transition-all active:scale-95 hover:bg-gray-50 dark:hover:bg-gray-800">
+<span class="text-sm font-medium">Data</span>
+</button>
+<button class="flex h-9 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-card-dark ring-1 ring-gray-200 dark:ring-gray-700 text-gray-700 dark:text-gray-300 pl-4 pr-4 transition-all active:scale-95 hover:bg-gray-50 dark:hover:bg-gray-800">
+<span class="text-sm font-medium">Venue</span>
+</button>
+</div>
+</div>
+<!-- Section Header -->
+<div class="flex items-center justify-between px-4 pt-6 pb-2">
+<h3 class="text-lg font-bold leading-tight text-gray-900 dark:text-white">I Tuoi Progetti</h3>
+<button class="text-sm font-medium text-primary hover:text-primary/80">Vedi tutti</button>
+</div>
+<!-- Projects List -->
+<div class="flex flex-col gap-4 px-4 pb-8">
+<!-- Card 1: Ready -->
+<div class="group relative flex flex-col sm:flex-row items-stretch justify-between gap-4 rounded-2xl bg-white dark:bg-card-dark p-4 shadow-sm hover:shadow-md ring-1 ring-gray-100 dark:ring-gray-800 transition-all cursor-pointer overflow-hidden">
+<div class="absolute top-0 right-0 w-20 h-20 bg-gradient-to-bl from-primary/10 to-transparent rounded-bl-full -mr-4 -mt-4 transition-opacity opacity-50 group-hover:opacity-100"></div>
+<div class="flex flex-col justify-between gap-2 flex-[2_2_0px] z-10">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 rounded-full bg-green-400/10 px-2 py-0.5 text-xs font-semibold text-green-500 ring-1 ring-inset ring-green-500/20">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                            Pronto
+                        </span>
+<span class="text-xs text-gray-500 dark:text-gray-400">Modificato oggi</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-gray-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors">Summer Tour 2024</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400 font-medium">The Rolling Stones Cover</p>
+</div>
+<div class="flex items-center gap-4 mt-1 text-gray-500 dark:text-gray-400 text-xs sm:text-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                            12 Ott 2024
+                        </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                            Alcatraz, MI
+                        </div>
+</div>
+</div>
+<div class="w-full sm:w-32 h-32 sm:h-auto bg-center bg-no-repeat bg-cover rounded-xl flex-shrink-0 relative overflow-hidden ring-1 ring-black/5 dark:ring-white/10" data-alt="Stage setup with dramatic blue lighting and smoke effects" style='background-image: url("images/card-1.jpg");'>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+</div>
+</div>
+<!-- Card 2: Draft -->
+<div class="group relative flex flex-col sm:flex-row items-stretch justify-between gap-4 rounded-2xl bg-white dark:bg-card-dark p-4 shadow-sm hover:shadow-md ring-1 ring-gray-100 dark:ring-gray-800 transition-all cursor-pointer">
+<div class="flex flex-col justify-between gap-2 flex-[2_2_0px] z-10">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center rounded-full bg-yellow-400/10 px-2 py-0.5 text-xs font-medium text-yellow-600 dark:text-yellow-500 ring-1 ring-inset ring-yellow-500/20">
+                            Bozza
+                        </span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-gray-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors">Acoustic Session</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Solo Project</p>
+</div>
+<div class="flex items-center gap-4 mt-1 text-gray-500 dark:text-gray-400 text-xs sm:text-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                            05 Set 2024
+                        </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                            Blue Note
+                        </div>
+</div>
+</div>
+<div class="w-full sm:w-32 h-32 sm:h-auto bg-center bg-no-repeat bg-cover rounded-xl flex-shrink-0 relative overflow-hidden ring-1 ring-black/5 dark:ring-white/10" data-alt="Close up of an acoustic guitar on a wooden stand" style='background-image: url("images/card-2.jpg");'>
+</div>
+</div>
+<!-- Card 3: Sent -->
+<div class="group relative flex flex-col sm:flex-row items-stretch justify-between gap-4 rounded-2xl bg-white dark:bg-card-dark p-4 shadow-sm hover:shadow-md ring-1 ring-gray-100 dark:ring-gray-800 transition-all cursor-pointer">
+<div class="flex flex-col justify-between gap-2 flex-[2_2_0px] z-10">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center rounded-full bg-blue-400/10 px-2 py-0.5 text-xs font-medium text-blue-600 dark:text-blue-400 ring-1 ring-inset ring-blue-500/20">
+                            Inviato
+                        </span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-gray-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors">Festival di San Giovanni</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Full Band Setup</p>
+</div>
+<div class="flex items-center gap-4 mt-1 text-gray-500 dark:text-gray-400 text-xs sm:text-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                            24 Giu 2024
+                        </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                            Torino, Piazza
+                        </div>
+</div>
+</div>
+<div class="w-full sm:w-32 h-32 sm:h-auto bg-center bg-no-repeat bg-cover rounded-xl flex-shrink-0 relative overflow-hidden ring-1 ring-black/5 dark:ring-white/10" data-alt="Outdoor festival stage with large crowd at night" style='background-image: url("images/card-3.jpg");'>
+</div>
+</div>
+<!-- Card 4: Channel List Only -->
+<div class="group relative flex flex-col sm:flex-row items-stretch justify-between gap-4 rounded-2xl bg-white dark:bg-card-dark p-4 shadow-sm hover:shadow-md ring-1 ring-gray-100 dark:ring-gray-800 transition-all cursor-pointer">
+<div class="flex flex-col justify-between gap-2 flex-[2_2_0px] z-10">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center rounded-full bg-purple-400/10 px-2 py-0.5 text-xs font-medium text-purple-600 dark:text-purple-400 ring-1 ring-inset ring-purple-500/20">
+                            Channel List
+                        </span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-gray-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors">Private Wedding</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Jazz Quartet</p>
+</div>
+<div class="flex items-center gap-4 mt-1 text-gray-500 dark:text-gray-400 text-xs sm:text-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                            10 Mag 2024
+                        </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                            Villa d'Este
+                        </div>
+</div>
+</div>
+<div class="w-full sm:w-32 h-32 sm:h-auto bg-center bg-no-repeat bg-cover rounded-xl flex-shrink-0 relative overflow-hidden ring-1 ring-black/5 dark:ring-white/10 flex items-center justify-center bg-gray-100 dark:bg-[#282b39]" data-alt="Abstract icon representing an audio mixer slider">
+<span class="material-symbols-outlined text-4xl text-gray-400 dark:text-gray-500">settings_input_composite</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (FAB) -->
+<div class="fixed bottom-24 right-4 sm:bottom-28 sm:right-8 z-40">
+<button class="group flex items-center justify-center size-14 rounded-full bg-primary text-white shadow-lg shadow-primary/40 hover:scale-110 hover:shadow-primary/60 transition-all duration-300 ring-2 ring-white/10">
+<span class="material-symbols-outlined text-3xl transition-transform group-hover:rotate-90">add</span>
+</button>
+</div>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full bg-white/90 dark:bg-[#15171f]/90 backdrop-blur-lg border-t border-gray-200 dark:border-gray-800 z-50 safe-pb pb-4 sm:pb-2 pt-2">
+<div class="max-w-md mx-auto flex justify-around items-center">
+<a class="flex flex-col items-center gap-1 p-2 text-primary" href="#">
+<div class="bg-primary/10 rounded-full px-4 py-1">
+<span class="material-symbols-outlined text-[24px]">dashboard</span>
+</div>
+<span class="text-[10px] font-medium">Progetti</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">grid_view</span>
+<span class="text-[10px] font-medium">Template</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">mic_external_on</span>
+<span class="text-[10px] font-medium">Strumenti</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="text-[10px] font-medium">Impostazioni</span>
+</a>
+</div>
+</nav>
+<!-- Safe area spacing for iOS home indicator -->
+<div class="h-4 w-full"></div>
+</body></html>
